@@ -10,11 +10,11 @@ Práctica en parejas de JavaScript y DOM para la **UF1842 del IFCD0210**. El HTM
 
 Calculad los años, meses y días transcurridos desde la fecha de nacimiento hasta hoy. Empezad mostrando los años y comprobad si el cumpleaños de este año ya ha pasado. Luego añadid meses y días.
 
-El selector usa `type="date"`, `required` y un `max` escrito en el HTML (2026-12-04). Ese máximo es la fecha de referencia de esta edición y se puede actualizar en `index.html` si se reutiliza el ejercicio. Para el cálculo, si el día original no existe en el mes de destino se usa el último día de ese mes.
+La fecha se introduce en tres campos numéricos. El navegador aplica `required`, `min`, `max` y `step` para comprobarlos. El archivo `calendar.js` ya ajusta los límites de los campos al mes, al año y a la fecha actual. En `script.js` solo tenéis que calcular y mostrar la edad. Para el cálculo, si el día original no existe en el mes de destino se usa el último día de ese mes.
 
 ## Primer paso
 
-escucha submit y muestra el valor del campo #birth en la consola.
+Escuchad `submit` y mostrad el día, el mes y el año en la consola.
 
 ## Pistas para continuar
 
@@ -25,15 +25,17 @@ Probad cada fragmento por separado antes de integrarlo.
 
 ```js
 let form = document.querySelector("#age-form")
-let birth = document.querySelector("#birth")
+let day = document.querySelector("#birth-day")
+let month = document.querySelector("#birth-month")
+let year = document.querySelector("#birth-year")
 
 form.addEventListener("submit", function (event) {
   event.preventDefault()
-  console.log(birth.value)
+  console.log(day.valueAsNumber, month.valueAsNumber, year.valueAsNumber)
 })
 ```
 
-El campo devuelve texto con el formato AAAA-MM-DD. El navegador controla si la fecha es válida antes de disparar el envío.
+`valueAsNumber` devuelve un número. Cuando construyáis la fecha en JavaScript, restad 1 al mes introducido porque enero es el mes 0. El navegador comprueba los campos antes de disparar `submit`.
 
 </details>
 
@@ -66,7 +68,7 @@ En Date, diciembre es el mes 11. Comparad el mes y el día para descontar un añ
 
 ## Pruebas rápidas
 
-Con hoy fijado al 04/12/2026, el 04/12/2000 da 26 años, 0 meses y 0 días. El 30/11/2000 da 26 años, 0 meses y 4 días. Probad también una fecha bisiesta y el campo vacío.
+Con hoy fijado al 04/12/2026, el 04/12/2000 da 26 años, 0 meses y 0 días. El 30/11/2000 da 26 años, 0 meses y 4 días. Probad también el 29/02/2000, el 29/02/2001, el 31/04/2000, una fecha futura y un campo vacío. El navegador debe impedir el envío en los cuatro últimos casos.
 
 Si necesitáis ayuda de una IA, copiad el texto de [PROMP-PARA-IA.md](./PROMP-PARA-IA.md) antes de compartir vuestra duda y vuestro código.
 

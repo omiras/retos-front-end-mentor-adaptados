@@ -1,1 +1,1 @@
-// Primer paso: escucha submit y muestra el valor del campo #birth en la consola.
+// Primer paso: escucha submit y muestra el día, el mes y el año en la consola.
