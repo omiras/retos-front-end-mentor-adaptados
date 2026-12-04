@@ -4,6 +4,7 @@ let operator = ""
 let replaceDisplay = false
 let screen = document.querySelector("#display")
 let keys = document.querySelectorAll("[data-key]")
+let symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" }
 
 function reset() {
   displayValue = "0"
@@ -59,24 +60,52 @@ function enterDigit(key) {
   }
 }
 
+function deleteLast() {
+  if (displayValue === "Error") {
+    reset()
+    return
+  }
+
+  if (replaceDisplay && operator !== "") {
+    firstOperand = null
+    operator = ""
+    replaceDisplay = false
+    return
+  }
+
+  // Quita el exponente entero para dejar un número que se pueda editar.
+  let exponentIndex = displayValue.indexOf("e")
+  let end = exponentIndex === -1 ? -1 : exponentIndex
+  displayValue = displayValue.slice(0, end)
+  if (displayValue === "" || displayValue === "-") {
+    displayValue = "0"
+  }
+  replaceDisplay = false
+}
+
+function updateScreen() {
+  screen.textContent = displayValue
+
+  if (operator !== "") {
+    let expression = firstOperand + " " + symbols[operator]
+    if (!replaceDisplay) {
+      expression += " " + displayValue
+    }
+    screen.textContent = expression
+  }
+}
+
 function handleKey(key) {
   if (key === "RESET") {
     reset()
   } else if (key === "DEL") {
-    if (displayValue === "Error") {
-      reset()
-    } else if (!replaceDisplay) {
-      displayValue = displayValue.slice(0, -1)
-      if (displayValue === "" || displayValue === "-") {
-        displayValue = "0"
-      }
-    }
+    deleteLast()
   } else if (["+","-","*","/","="].includes(key)) {
     chooseOperation(key)
   } else {
     enterDigit(key)
   }
-  screen.textContent = displayValue
+  updateScreen()
 }
 
 keys.forEach(function (button) {
