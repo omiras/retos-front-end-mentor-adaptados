@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Age calculator | Frontend Mentor</title>
+  <link rel="icon" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="sheet">
+    <h1>Age calculator</h1>
+    <form id="age-form">
+      <label for="birth">Date of birth</label>
+      <input id="birth" type="date" required min="0001-01-01" max="2026-12-04">
+      <div class="divider"><button class="action" type="submit" aria-label="Calculate age"><img src="./assets/images/icon-arrow.svg" alt="" width="34" height="34"></button></div>
+    </form>
+    <section class="age" aria-live="polite">
+      <p><output id="years">--</output> years</p>
+      <p><output id="months">--</output> months</p>
+      <p><output id="days">--</output> days</p>
+    </section>
+  </main>
+</body>
+</html>

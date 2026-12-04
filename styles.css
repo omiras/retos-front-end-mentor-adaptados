@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.25rem; font: 1rem/1.5 Arial, sans-serif; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.45rem; line-height: 1.2; }
+img { max-width: 100%; vertical-align: middle; }
+form { display: grid; gap: .75rem; }
+fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+label { font-weight: 700; font-size: .85rem; }
+input:not([type="radio"]) { display: block; min-width: 0; padding: .65rem .7rem; border: 1px solid #aeb8bf; border-radius: .4rem; color: inherit; background: white; font: inherit; }
+label input:not([type="radio"]) { margin-top: .3rem; width: 100%; }
+button { border: 0; border-radius: .4rem; padding: .6rem .9rem; font: inherit; font-weight: 700; cursor: pointer; }
+:focus-visible { outline: 2px solid #476cc5; outline-offset: 3px; }
+
+@font-face { font-family: Poppins; src: url("./assets/fonts/Poppins-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: Poppins; src: url("./assets/fonts/Poppins-ExtraBoldItalic.ttf"); font-weight: 800; font-style: italic; }
+body { background: hsl(0, 0%, 94%); font-family: Poppins, sans-serif; color: black; }
+.sheet { width: min(100%, 48rem); padding: clamp(1.25rem, 6vw, 3.5rem); background: white; border-radius: 1.5rem 1.5rem 23% 1.5rem; }
+h1 { margin-bottom: 1.4rem; font-size: 1.35rem; }
+label { text-transform: uppercase; letter-spacing: .12em; color: hsl(0, 1%, 44%); font-size: .78rem; }
+input { width: min(100%, 15rem); font-size: 1.15rem; font-weight: 700; }
+.divider { display: flex; align-items: center; margin: 1rem 0; }
+.divider::before { content: ""; flex: 1; border-top: 1px solid hsl(0, 0%, 86%); }
+.action { display: grid; place-items: center; border-radius: 50%; width: 3.75rem; height: 3.75rem; padding: 0; background: hsl(259, 100%, 65%); color: white; }
+.action:hover { background: black; }
+.age p { font-size: clamp(2.4rem, 9vw, 5.7rem); line-height: 1.08; font-weight: 800; font-style: italic; }
+.age output { color: hsl(259, 100%, 65%); }
