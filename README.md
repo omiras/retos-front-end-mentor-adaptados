@@ -18,43 +18,117 @@ En `script.js` ya tenéis `let selectedVoteRating = ""`. Mientras esté vacía, 
 2. Escuchad su `click`. Dentro del evento, guardad el valor de `data-rating` en la variable de estado. Si el elemento se llama `boton`, podéis leerlo con `boton.dataset.rating`. El valor que recibís es texto.
 3. Mostrad la variable con `console.log` y comprobad que al pulsar el botón se guarda `"1"`. Cuando funcione, pasad a los demás botones.
 
+Para consultar cómo funciona `dataset`, tenéis la [guía de atributos `data-*` de MDN en español](https://developer.mozilla.org/es/docs/Web/HTML/How_to/Use_data_attributes#acceso_javascript) y la [referencia de `HTMLElement.dataset` de MDN en inglés](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset).
 ## Pistas para continuar
+
+Probad cada fragmento por separado. Los ejemplos muestran una técnica cada vez y podéis integrarlos en vuestro código paso a paso.
 
 <details>
 <summary>¿Cómo selecciono los cinco botones?</summary>
 
-`document.querySelectorAll("[data-rating]")` devuelve una colección con todos los botones de puntuación. Podéis recorrerla con un `for` clásico utilizando `.length` y el índice. Pensad qué comportamiento pueden compartir los cinco botones.
+`querySelectorAll("[data-rating]")` devuelve todos los elementos que tienen ese atributo. Este ejemplo usa un `for` clásico para escuchar cada botón y mostrar qué puntuación se ha pulsado.
+
+```js
+let botones = document.querySelectorAll("[data-rating]")
+
+for (let i = 0; i < botones.length; i++) {
+  botones[i].addEventListener("click", function (event) {
+    console.log(event.currentTarget.dataset.rating)
+  })
+}
+```
+
+`event.currentTarget` es el botón al que habéis asociado el evento. Probad a sustituir el `console.log` por una actualización de vuestra variable de estado.
 
 </details>
 
 <details>
 <summary>¿Cómo marco el botón elegido?</summary>
 
-El CSS ya sabe pintar un botón con `aria-pressed="true"`. Podéis cambiar ese atributo con `setAttribute`. Probad a elegir primero el 2 y después el 5. ¿Qué valor debe tener el atributo en cada botón?
+Podéis cambiar el estilo en línea del elemento con `elemento.style`. Este ejemplo marca el **2** y, un segundo después, borra los estilos en línea para que vuelvan a aplicarse los del CSS.
+
+```js
+let botonDos = document.querySelector('[data-rating="2"]')
+
+botonDos.style.backgroundColor = "hsl(0, 100%, 100%)"
+botonDos.style.color = "hsl(216, 12%, 8%)"
+
+setTimeout(function () {
+  botonDos.style.backgroundColor = ""
+  botonDos.style.color = ""
+}, 1000)
+```
+
+El temporizador solo sirve para ver ambos estados en este ejemplo. En el ejercicio, los estilos del botón elegido duran hasta que se pulsa otro. Si vais del **2** al **5**, pensad a qué botón hay que quitarle los estilos y a cuál ponérselos.
 
 </details>
 
 <details>
 <summary>¿Cómo habilito el botón Submit?</summary>
 
-El botón ya tiene el atributo `disabled` en el HTML y un estilo para ese estado en el CSS. Seleccionad el botón de envío y fijaos en su propiedad `disabled` en JavaScript. ¿Qué valor debe tener después de guardar una puntuación válida?
+La propiedad `disabled` vale `true` cuando el botón está deshabilitado. Este ejemplo lo habilita al pulsar el **1**.
+
+```js
+let botonUno = document.querySelector('[data-rating="1"]')
+let botonEnviar = document.querySelector(".submit")
+
+botonUno.addEventListener("click", function () {
+  botonEnviar.disabled = false
+})
+```
+
+En vuestro ejercicio, colocad la habilitación después de guardar una puntuación, dentro del código que comparten los cinco botones.
 
 </details>
 
 <details>
 <summary>¿Qué hago al enviar el formulario?</summary>
 
-Escuchad el evento `submit` del formulario y usad `event.preventDefault()` para evitar que la página se recargue. Comprobad el estado antes de cambiar de tarjeta. Para el resultado, tenéis el elemento `#rating-result` y la propiedad `textContent`. Para cambiar de tarjeta, podéis usar la propiedad `hidden` de cada sección.
+Escuchad `submit` en el formulario. `event.preventDefault()` evita que la página se recargue. Para probar el ejemplo, seleccionad un número con la habilitación ya implementada y pulsad **Submit**.
+
+```js
+let formulario = document.querySelector("#rating-form")
+
+formulario.addEventListener("submit", function (event) {
+  event.preventDefault()
+  console.log("El formulario se ha enviado")
+})
+```
+
+En vuestra solución, escribid la puntuación en `#rating-result` con `textContent`. Las dos tarjetas, `#rating-card` y `#thanks-card`, tienen la propiedad `hidden`. Ponedla a `true` para ocultar una tarjeta y a `false` para mostrarla.
 
 </details>
 
 <details>
 <summary>Ampliación opcional · Burbujeo y delegación de eventos</summary>
 
-Un `click` que ocurre en un botón también llega a su contenedor. Podéis poner un único listener en `.ratings` y comparar `event.target` (donde empezó el clic) con `event.currentTarget` (donde está el listener). `event.target.closest("[data-rating]")` busca el botón, incluso si se pulsa un elemento de dentro. Comprobad qué devuelve al pulsar en el hueco entre botones antes de intentar leer `dataset.rating`.
+El clic en un botón también llega a su contenedor. Este ejemplo usa un solo listener en `.ratings`. `event.target` indica dónde empezó el clic y `event.currentTarget` identifica el contenedor que lo escucha.
+
+```js
+let contenedor = document.querySelector(".ratings")
+
+contenedor.addEventListener("click", function (event) {
+  let boton = event.target.closest("[data-rating]")
+
+  if (boton !== null) {
+    console.log(boton.dataset.rating)
+  }
+})
+```
+
+Probad a pulsar un botón y luego el hueco entre botones. `closest` también encuentra el botón si el clic empezó en un elemento dentro de él. Si adoptáis este enfoque, usad el listener del contenedor en lugar del bucle de listeners.
 
 </details>
 
+## Colores del reto
+
+| Color | Valor de `style-guide.md` | Uso |
+| --- | --- | --- |
+| Naranja 500 | `hsl(25, 97%, 53%)` | Fondo de **Submit** cuando está habilitado. |
+| Blanco | `hsl(0, 100%, 100%)` | Títulos y fondo de la puntuación seleccionada. |
+| Gris 500 | `hsl(217, 12%, 63%)` | Referencia para texto secundario. El CSS preparado usa un gris algo más claro. |
+| Gris 900 | `hsl(213, 19%, 18%)` | Base del degradado de la tarjeta. |
+| Gris 950 | `hsl(216, 12%, 8%)` | Fondo de la página y texto sobre el botón seleccionado. |
 ## Pruebas rápidas
 
 | Acción | Qué debe pasar |
