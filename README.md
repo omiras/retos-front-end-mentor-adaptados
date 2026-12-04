@@ -1,73 +1,21 @@
-# Calculadora de edad
+# Retos de Frontend Mentor adaptados · IFCD0210
 
-Práctica en parejas de JavaScript y DOM para la **UF1842 del IFCD0210**. El HTML y el CSS están preparados. Abrid `index.html` con Live Server y completad `script.js`.
+Prácticas en pareja de **JavaScript y DOM para la UF1842**. En cada proyecto, el HTML y el CSS están preparados. Abrid `index.html` con Live Server y seguid el README del reto para completar `script.js`. Los formularios usan la validación nativa del navegador.
 
-[Abrir la demo en GitHub Pages](https://omiras.github.io/age-calculator-app-main/) · Publicación pendiente de confirmar.
+## Retos y dificultad
 
-![Vista previa del reto](./preview.jpg)
+La dificultad es una estimación para este grupo. Tiene en cuenta cuánto se aleja cada reto de lo que ya hemos trabajado en clase, con la maquetación hecha. **1/5** indica práctica muy directa y **5/5** indica varios conceptos nuevos a la vez.
 
-## Qué tiene que funcionar
+| Proyecto | Qué se programa | Dificultad para el grupo | Demo online |
+| --- | --- | --- | --- |
+| [Valoración interactiva](./interactive-rating-component-main/README.md) | Selecciona un número y lo muestra en una tarjeta de agradecimiento. | **2/5**. `click`, estilos en línea, estado y `submit`. Lo nuevo es extender la lógica a varios botones con `dataset` y `forEach`. | [GitHub Pages](https://omiras.github.io/interactive-rating-component-main/) |
+| [Calculadora de propinas](./tip-calculator-app-main/README.md) | Reparte la cuenta y la propina por persona. | **2/5**. Ya habéis practicado una calculadora similar con `submit`. La novedad principal es `change` para activar el porcentaje personalizado. | [GitHub Pages](https://omiras.github.io/tip-calculator-app-main/) |
+| [Precios interactivos](./interactive-pricing-component-main/README.md) | Actualiza el precio según el tramo de visitas y el tipo de facturación. | **3/5**. Combina un array de objetos con `input`, `change` y una función común para ambos controles. | [GitHub Pages](https://omiras.github.io/interactive-pricing-component-main/) |
+| [Vista previa de una tarjeta](./interactive-card-details-form-main/README.md) | Refleja los campos en la tarjeta mientras se escribe y muestra una confirmación. | **3/5**. Combina eventos y DOM ya practicados con varios campos a la vez, patrones HTML y dos pantallas. | [GitHub Pages](https://omiras.github.io/interactive-card-details-form-main/) |
+| [Calculadora de hipoteca](./mortgage-repayment-calculator-main/README.md) | Calcula la cuota y el total de una hipoteca a partir de sus datos. | **3/5**. El formulario con `submit` es familiar. La fórmula, el tipo de cuota y el caso de interés cero añaden dificultad. | [GitHub Pages](https://omiras.github.io/mortgage-repayment-calculator-main/) |
+| [Calculadora de edad](./age-calculator-app-main/README.md) | Calcula años, meses y días con una fecha de nacimiento. | **4/5**. `submit` ya es familiar. La novedad son `Date`, los meses de distinta duración y los años bisiestos. | [GitHub Pages](https://omiras.github.io/age-calculator-app-main/) |
+| [Calculadora de operaciones](./calculator-app-main/README.md) | Resuelve operaciones con un teclado de botones y mantiene el estado entre pulsaciones. | **4/5**. Los eventos y el estado ya se han trabajado. Lo más nuevo es coordinar operandos, operador, decimales y borrado en secuencias de pulsaciones. | [GitHub Pages](https://omiras.github.io/calculator-app-main/) |
 
-Calculad los años, meses y días transcurridos desde la fecha de nacimiento hasta hoy. Empezad mostrando los años y comprobad si el cumpleaños de este año ya ha pasado. Luego añadid meses y días.
+Las URL de las demos están pendientes de confirmar tras la publicación del repositorio unificado.
 
-El selector usa `type="date"`, `required` y un `max` escrito en el HTML (2026-12-04). Ese máximo es la fecha de referencia de esta edición y se puede actualizar en `index.html` si se reutiliza el ejercicio. Para el cálculo, si el día original no existe en el mes de destino se usa el último día de ese mes.
-
-## Primer paso
-
-escucha submit y muestra el valor del campo #birth en la consola.
-
-## Pistas para continuar
-
-Probad cada fragmento por separado antes de integrarlo.
-
-<details>
-<summary>¿Cómo leo una fecha del formulario?</summary>
-
-```js
-let form = document.querySelector("#age-form")
-let birth = document.querySelector("#birth")
-
-form.addEventListener("submit", function (event) {
-  event.preventDefault()
-  console.log(birth.value)
-})
-```
-
-El campo devuelve texto con el formato AAAA-MM-DD. El navegador controla si la fecha es válida antes de disparar el envío.
-
-</details>
-
-<details>
-<summary>¿Cómo pruebo el cálculo con dos fechas conocidas?</summary>
-
-```js
-let birth = new Date(Date.UTC(2000, 11, 4))
-let date = new Date(Date.UTC(2026, 11, 4))
-let years = date.getUTCFullYear() - birth.getUTCFullYear()
-
-console.log(years)
-```
-
-En Date, diciembre es el mes 11. Comparad el mes y el día para descontar un año si todavía falta para el cumpleaños. Usad una fecha de referencia fija al probar los meses y los días.
-
-</details>
-
-## Colores del reto
-
-| Color del diseño | Valor de `style-guide.md` |
-| --- | --- |
-| Purple 500 | `hsl(259, 100%, 65%)` |
-| Red 400 | `hsl(0, 100%, 67%)` |
-| White | `hsl(0, 100%, 100%)` |
-| Grey 100 | `hsl(0, 0%, 94%)` |
-| Grey 200 | `hsl(0, 0%, 86%)` |
-| Grey 500 | `hsl(0, 1%, 44%)` |
-| Black | `hsl(0, 0%, 0%)` |
-
-## Pruebas rápidas
-
-Con hoy fijado al 04/12/2026, el 04/12/2000 da 26 años, 0 meses y 0 días. El 30/11/2000 da 26 años, 0 meses y 4 días. Probad también una fecha bisiesta y el campo vacío.
-
-Si necesitáis ayuda de una IA, copiad el texto de [PROMP-PARA-IA.md](./PROMP-PARA-IA.md) antes de compartir vuestra duda y vuestro código.
-
-Reto y recursos originales de [Frontend Mentor](https://www.frontendmentor.io/challenges/age-calculator-app-dF9DFFpj-Q).
+`main` contiene la versión del alumnado. La rama `solution` contiene las soluciones docentes de los siete retos.

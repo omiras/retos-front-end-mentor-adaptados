@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive card details | Frontend Mentor</title>
+  <link rel="icon" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <div class="cards" aria-label="Card preview">
+      <div class="front">
+        <img src="./images/card-logo.svg" alt="" width="55" height="30">
+        <p id="preview-number">0000 0000 0000 0000</p>
+        <div class="card-bottom"><span id="preview-name">Jane Appleseed</span><span><span id="preview-month">00</span>/<span id="preview-year">00</span></span></div>
+      </div>
+      <div class="back"><span id="preview-cvc">000</span></div>
+    </div>
+    <section class="details">
+      <h1>Card details</h1>
+      <form id="card-form" autocomplete="off">
+        <label for="holder">Cardholder name</label>
+        <input id="holder" maxlength="30" pattern=".*\S.*" required placeholder="e.g. Jane Appleseed">
+        <label for="number">Card number</label>
+        <input id="number" inputmode="numeric" maxlength="19" pattern="[0-9]{4} ?[0-9]{4} ?[0-9]{4} ?[0-9]{4}" required title="Enter 16 digits, optionally separated into groups of four" placeholder="e.g. 1234 5678 9123 0000">
+        <div class="short-fields">
+          <label>Month<input id="month" inputmode="numeric" maxlength="2" pattern="0[1-9]|1[0-2]" required title="Enter a month from 01 to 12" placeholder="MM"></label>
+          <label>Year<input id="year" inputmode="numeric" maxlength="2" pattern="[0-9]{2}" required title="Enter two digits" placeholder="YY"></label>
+          <label>CVC<input id="cvc" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" required title="Enter three digits" placeholder="123"></label>
+        </div>
+        <button class="action" type="submit">Confirm</button>
+      </form>
+      <div class="confirmation" id="confirmation" hidden>
+        <img src="./images/icon-complete.svg" alt="" width="72" height="72">
+        <h2 tabindex="-1" id="confirmation-title">Thank you!</h2>
+        <p>We've added your card details.</p>
+        <button class="action" id="continue" type="button">Continue</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

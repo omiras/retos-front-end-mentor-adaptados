@@ -1,0 +1,251 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: hsl(230, 100%, 99%) url("./images/bg-pattern.svg") center top / 100% 28rem no-repeat;
+  color: hsl(225, 22%, 41%);
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+main {
+  padding: 3rem 1rem 2rem;
+}
+
+.intro {
+  display: grid;
+  align-content: center;
+  min-height: 9rem;
+  margin-bottom: 2rem;
+  background: url("./images/pattern-circles.svg") center no-repeat;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  color: hsl(227, 35%, 25%);
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+}
+
+p {
+  margin: 0;
+}
+
+.intro span {
+  display: block;
+}
+
+.pricing {
+  max-width: 34rem;
+  margin: 0 auto;
+  border-radius: 0.65rem;
+  background: white;
+  box-shadow: 0 1rem 2rem hsl(227, 35%, 25%, 0.08);
+}
+
+.calculator {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.75rem 1.1rem;
+}
+
+.pageviews {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.traffic {
+  --slider-fill: 50%;
+  appearance: none;
+  width: 100%;
+  height: 0.5rem;
+  margin: 1rem 0;
+  border-radius: 2rem;
+  background: linear-gradient(to right, hsl(174, 77%, 80%) var(--slider-fill), hsl(224, 65%, 95%) var(--slider-fill));
+  cursor: pointer;
+}
+
+.traffic::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: hsl(174, 86%, 45%) url("./images/icon-slider.svg") center no-repeat;
+  box-shadow: 0 0.6rem 1rem hsl(174, 86%, 45%, 0.35);
+}
+
+.traffic::-moz-range-thumb {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: hsl(174, 86%, 45%) url("./images/icon-slider.svg") center no-repeat;
+  box-shadow: 0 0.6rem 1rem hsl(174, 86%, 45%, 0.35);
+}
+
+.traffic:hover::-webkit-slider-thumb {
+  background-color: hsl(174, 86%, 37%);
+}
+
+.traffic:hover::-moz-range-thumb {
+  background-color: hsl(174, 86%, 37%);
+}
+
+.price output {
+  color: hsl(227, 35%, 25%);
+  font-size: clamp(2rem, 6vw, 2.5rem);
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.billing,
+.yearly {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.billing {
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+
+.yearly {
+  cursor: pointer;
+}
+
+.switch {
+  appearance: none;
+  flex: none;
+  width: 2.75rem;
+  height: 1.4rem;
+  margin: 0;
+  border-radius: 2rem;
+  background: radial-gradient(circle at 0.7rem center, white 0.42rem, transparent 0.46rem) hsl(223, 50%, 87%);
+  cursor: pointer;
+}
+
+.switch:checked {
+  background: radial-gradient(circle at calc(100% - 0.7rem) center, white 0.42rem, transparent 0.46rem) hsl(174, 86%, 45%);
+}
+
+.switch:hover {
+  box-shadow: 0 0 0 2px hsl(174, 77%, 80%);
+}
+
+.traffic:focus-visible,
+.switch:focus-visible {
+  outline: 2px solid hsl(227, 35%, 25%);
+  outline-offset: 4px;
+}
+
+.discount {
+  padding: 0.1rem 0.46rem;
+  border-radius: 1rem;
+  background: hsl(0, 89%, 96%);
+  color: hsl(15, 75%, 35%);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.discount-word {
+  display: none;
+}
+
+.benefits {
+  display: grid;
+  justify-items: center;
+  gap: 1.35rem;
+  padding: 1.5rem;
+  border-top: 1px solid hsl(224, 65%, 95%);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.benefits ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefits li {
+  margin: 0.25rem 0;
+}
+
+.benefits li::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.55rem;
+  margin-right: 0.65rem;
+  background: url("./images/icon-check.svg") center / contain no-repeat;
+}
+
+.trial {
+  padding: 0.62rem 2.8rem;
+  border-radius: 2rem;
+  background: hsl(227, 35%, 25%);
+  color: hsl(226, 100%, 87%);
+  font-weight: 800;
+}
+
+footer {
+  padding: 0 1rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+footer a {
+  color: hsl(227, 35%, 25%);
+}
+
+@media (min-width: 36rem) {
+  main {
+    padding-top: 4rem;
+  }
+
+  .intro {
+    margin-bottom: 3.5rem;
+  }
+
+  .intro span,
+  .discount-word {
+    display: inline;
+  }
+
+  .calculator {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 2.25rem 3rem;
+  }
+
+  .pageviews {
+    justify-self: start;
+  }
+
+  .price {
+    grid-area: 1 / 2;
+    justify-self: end;
+    white-space: nowrap;
+  }
+
+  .traffic,
+  .billing {
+    grid-column: 1 / -1;
+  }
+
+  .benefits {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.75rem 3rem;
+    text-align: left;
+  }
+}

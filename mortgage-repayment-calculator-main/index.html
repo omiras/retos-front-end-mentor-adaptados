@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mortgage calculator | Frontend Mentor</title>
+  <link rel="icon" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="sheet">
+    <section class="pane">
+      <div class="top"><h1>Mortgage Calculator</h1><button class="clear" form="mortgage-form" type="reset">Clear All</button></div>
+      <form id="mortgage-form">
+        <label>Mortgage amount <span class="unit">£</span><input id="amount" type="number" min="0.01" max="1000000000" step="0.01" required></label>
+        <div class="split">
+          <label>Mortgage term <span class="unit">(years)</span><input id="term" type="number" min="1" max="50" step="1" required></label>
+          <label>Interest rate <span class="unit">(%)</span><input id="rate" type="number" min="0" max="100" step="0.01" required></label>
+        </div>
+        <fieldset><legend>Mortgage type</legend>
+          <label class="choice"><input type="radio" name="mortgage-type" value="repayment" required> Repayment</label>
+          <label class="choice"><input type="radio" name="mortgage-type" value="interest"> Interest only</label>
+        </fieldset>
+        <button class="action" type="submit"><img src="./assets/images/icon-calculator.svg" alt="" width="20" height="20"> Calculate Repayments</button>
+      </form>
+    </section>
+    <section class="results" aria-live="polite">
+      <div id="empty">
+        <img src="./assets/images/illustration-empty.svg" alt="" width="160" height="160">
+        <h2>Results shown here</h2><p>Complete the form to see your monthly repayments.</p>
+      </div>
+      <div id="filled" hidden>
+        <h2>Your results</h2>
+        <div class="amounts"><p>Monthly repayments <output id="monthly"></output></p><p>Total over the term <output id="total"></output></p></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

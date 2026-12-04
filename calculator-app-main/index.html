@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator | Frontend Mentor</title>
+  <link rel="icon" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="calculator">
+    <header class="top">
+      <h1>calc</h1>
+      <fieldset class="themes">
+        <legend>Theme</legend>
+        <label>1 <input id="theme-one" type="radio" name="theme" checked></label>
+        <label>2 <input id="theme-two" type="radio" name="theme"></label>
+        <label>3 <input id="theme-three" type="radio" name="theme"></label>
+      </fieldset>
+    </header>
+    <output id="display" class="screen" aria-label="Calculator display">0</output>
+    <div class="keypad">
+      <button type="button" data-key="7">7</button>
+      <button type="button" data-key="8">8</button>
+      <button type="button" data-key="9">9</button>
+      <button type="button" data-key="DEL" class="utility">DEL</button>
+      <button type="button" data-key="4">4</button>
+      <button type="button" data-key="5">5</button>
+      <button type="button" data-key="6">6</button>
+      <button type="button" data-key="+">+</button>
+      <button type="button" data-key="1">1</button>
+      <button type="button" data-key="2">2</button>
+      <button type="button" data-key="3">3</button>
+      <button type="button" data-key="-">-</button>
+      <button type="button" data-key=".">.</button>
+      <button type="button" data-key="0">0</button>
+      <button type="button" data-key="/">/</button>
+      <button type="button" data-key="*">×</button>
+      <button type="button" data-key="RESET" class="utility wide">RESET</button>
+      <button type="button" data-key="=" class="equals wide">=</button>
+    </div>
+  </main>
+</body>
+</html>

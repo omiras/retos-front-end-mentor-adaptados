@@ -1,0 +1,131 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: hsl(216, 12%, 8%);
+  color: hsl(217, 14%, 72%);
+  font-family: Overpass, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 26rem;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border-radius: 1.5rem;
+  background: linear-gradient(hsl(213, 19%, 18%), hsl(213, 22%, 13%));
+}
+
+.star {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  padding: 1rem;
+  border-radius: 50%;
+  background: hsl(213, 19%, 22%);
+}
+
+h1,
+h2 {
+  margin: 1.3rem 0 0.4rem;
+  color: white;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+.ratings {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  margin: 1.5rem 0;
+}
+
+button {
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ratings button {
+  width: clamp(2.4rem, 10vw, 3.2rem);
+  height: clamp(2.4rem, 10vw, 3.2rem);
+  padding: 0;
+  border-radius: 50%;
+  background: hsl(213, 19%, 22%);
+  color: inherit;
+}
+
+.ratings button:hover,
+.submit {
+  background: hsl(25, 97%, 53%);
+  color: hsl(216, 12%, 8%);
+}
+
+.submit:enabled:hover {
+  background: white;
+  color: hsl(216, 12%, 8%);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.submit {
+  width: 100%;
+  padding: 0.65rem;
+  border-radius: 2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.submit:disabled {
+  background: hsl(213, 13%, 28%);
+  color: hsl(217, 14%, 72%);
+  cursor: not-allowed;
+}
+
+.thanks {
+  text-align: center;
+}
+
+.thanks img {
+  display: block;
+  margin: 0.5rem auto 1.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border-radius: 2rem;
+  background: hsl(213, 19%, 22%);
+  color: hsl(25, 97%, 65%);
+}
+
+footer {
+  padding: 0 1rem 1rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+footer a {
+  color: white;
+}
