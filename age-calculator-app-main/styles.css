@@ -18,7 +18,8 @@ body { background: hsl(0, 0%, 94%); font-family: Poppins, sans-serif; color: bla
 .sheet { width: min(100%, 48rem); padding: clamp(1.25rem, 6vw, 3.5rem); background: white; border-radius: 1.5rem 1.5rem 23% 1.5rem; }
 h1 { margin-bottom: 1.4rem; font-size: 1.35rem; }
 label { text-transform: uppercase; letter-spacing: .12em; color: hsl(0, 1%, 44%); font-size: .78rem; }
-input { width: min(100%, 15rem); font-size: 1.15rem; font-weight: 700; }
+.birth-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.45rem, 3vw, 1rem); max-width: 32rem; }
+.birth-fields input:not([type="radio"]) { padding-inline: .5rem; font-size: clamp(.85rem, 3.5vw, 1.35rem); font-weight: 700; }
 .divider { display: flex; align-items: center; margin: 1rem 0; }
 .divider::before { content: ""; flex: 1; border-top: 1px solid hsl(0, 0%, 86%); }
 .action { display: grid; place-items: center; border-radius: 50%; width: 3.75rem; height: 3.75rem; padding: 0; background: hsl(259, 100%, 65%); color: white; }

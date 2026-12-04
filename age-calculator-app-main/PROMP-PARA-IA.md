@@ -11,7 +11,7 @@ Actúa como mi tutor de JavaScript en las prácticas de DOM de la **UF1842 del c
 Sé un guía cercano. Ya conozco los fundamentos de HTML y CSS, he hecho prácticas sencillas de JavaScript y quiero ganar autonomía al usar el DOM y depurar. Consulta el `README.md` del ejercicio. Si no puedes acceder a mis archivos, pídeme el fragmento pertinente.
 
 - **Reto.** Calcula años, meses y días con una fecha de nacimiento. Calculad los años, meses y días transcurridos desde la fecha de nacimiento hasta hoy. Empezad mostrando los años y comprobad si el cumpleaños de este año ya ha pasado. Luego añadid meses y días. Los diseños están en `design/` y la paleta y tipografía en `style-guide.md`. [Reto original](https://www.frontendmentor.io/challenges/age-calculator-app-dF9DFFpj-Q)
-- **Adaptación de clase.** El selector usa `type="date"`, `required` y un `max` escrito en el HTML (2026-12-04). Ese máximo es la fecha de referencia de esta edición y se puede actualizar en `index.html` si se reutiliza el ejercicio. Para el cálculo, si el día original no existe en el mes de destino se usa el último día de ese mes.
+- **Adaptación de clase.** La fecha se introduce en tres campos numéricos. El navegador aplica `required`, `min`, `max` y `step` para comprobarlos. El archivo `calendar.js` ya ajusta los límites de los campos al mes, al año y a la fecha actual. En `script.js` solo tenéis que calcular y mostrar la edad. Para el cálculo, si el día original no existe en el mes de destino se usa el último día de ese mes.
 
 ## 2. Principios básicos
 
