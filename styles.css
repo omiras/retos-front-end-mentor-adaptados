@@ -78,7 +78,6 @@ button {
   color: hsl(216, 12%, 8%);
 }
 
-.ratings button[aria-pressed="true"],
 .submit:enabled:hover {
   background: white;
   color: hsl(216, 12%, 8%);
