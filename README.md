@@ -8,7 +8,7 @@ Práctica en parejas de JavaScript y DOM para la UF1842. El HTML y el CSS están
 
 - Al pulsar una puntuación del 1 al 5, debe quedar seleccionada. Si se pulsa otra, solo la última queda marcada.
 - Al pulsar **Submit** con una puntuación seleccionada, se oculta la tarjeta de valoración y aparece la de agradecimiento con el número elegido.
-- Si se intenta enviar el formulario sin elegir una puntuación, la tarjeta de valoración sigue visible y muestra un mensaje en `#rating-error`. Borrad el mensaje al seleccionar una opción.
+- **Submit** empieza deshabilitado. Se habilita al seleccionar una puntuación del 1 al 5.
 
 ## Primer paso
 
@@ -35,6 +35,13 @@ El CSS ya sabe pintar un botón con `aria-pressed="true"`. Podéis cambiar ese a
 </details>
 
 <details>
+<summary>¿Cómo habilito el botón Submit?</summary>
+
+El botón ya tiene el atributo `disabled` en el HTML y un estilo para ese estado en el CSS. Seleccionad el botón de envío y fijaos en su propiedad `disabled` en JavaScript. ¿Qué valor debe tener después de guardar una puntuación válida?
+
+</details>
+
+<details>
 <summary>¿Qué hago al enviar el formulario?</summary>
 
 Escuchad el evento `submit` del formulario y usad `event.preventDefault()` para evitar que la página se recargue. Comprobad el estado antes de cambiar de tarjeta. Para el resultado, tenéis el elemento `#rating-result` y la propiedad `textContent`. Para cambiar de tarjeta, podéis usar la propiedad `hidden` de cada sección.
@@ -52,8 +59,8 @@ Un `click` que ocurre en un botón también llega a su contenedor. Podéis poner
 
 | Acción | Qué debe pasar |
 | --- | --- |
-| Pulsar **Submit** sin elegir | Sigue visible la primera tarjeta y aparece un mensaje. |
-| Elegir **2** y luego **5** | Solo el **5** queda marcado y desaparece el mensaje. |
+| Abrir la página sin elegir | **Submit** se ve deshabilitado y no se puede pulsar. |
+| Elegir **2** y luego **5** | **Submit** se habilita al elegir **2** y solo el **5** queda marcado al final. |
 | Pulsar **Submit** | Aparece la tarjeta de agradecimiento con «You selected 5 out of 5». |
 | Recargar y repetir con **Tab**, **Espacio** o **Enter** | Se puede completar el flujo con el teclado. |
 
