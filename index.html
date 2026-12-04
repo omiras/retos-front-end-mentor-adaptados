@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive pricing component | Frontend Mentor</title>
+  <link rel="icon" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Simple, traffic-based pricing</h1>
+      <p>Sign-up for our 30-day trial. <span>No credit card required.</span></p>
+    </header>
+
+    <section class="pricing" aria-label="Pricing calculator">
+      <div class="calculator">
+        <label class="pageviews" for="traffic"><span id="pageviews">100K</span> pageviews</label>
+        <input id="traffic" class="traffic" type="range" min="0" max="4" step="1" value="2">
+        <p class="price"><output id="price" for="traffic billing">$16.00</output> / month</p>
+
+        <div class="billing">
+          <span>Monthly Billing</span>
+          <label class="yearly">
+            <input id="billing" class="switch" type="checkbox">
+            Yearly Billing
+          </label>
+          <span class="discount">25%<span class="discount-word"> discount</span></span>
+        </div>
+      </div>
+
+      <div class="benefits">
+        <ul>
+          <li>Unlimited websites</li>
+          <li>100% data ownership</li>
+          <li>Email reports</li>
+        </ul>
+        <span class="trial">Start my trial</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Challenge by <a href="https://www.frontendmentor.io/challenges/interactive-pricing-component-t0m8PIyY8">Frontend Mentor</a>.
+  </footer>
+</body>
+</html>
