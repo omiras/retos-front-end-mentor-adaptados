@@ -37,25 +37,31 @@ El navegador aplica los límites del HTML antes de disparar submit. Para saber q
 
 </details>
 
-<details>
-<summary>¿Cómo saco la cuota de amortización?</summary>
+## Cómo se calculan la cuota y el total
 
-```js
-let capital = 300000
-let months = 25 * 12
-let rate = 5.25 / 100 / 12
-let cuota = capital / months
+En los dos ejemplos partimos de un préstamo de **300.000 £**, un plazo de **25 años** y un interés anual del **5,25 %**. Primero convertimos el plazo y el interés a meses.
 
-if (rate > 0) {
-  cuota = capital * rate / (1 - (1 + rate) ** -months)
-}
+1. **Número de cuotas.** 25 años × 12 meses = **300 cuotas**.
+2. **Interés mensual.** 5,25 ÷ 100 ÷ 12 = **0,004375** en decimal, equivalente al **0,4375 % mensual**.
 
-console.log(cuota.toFixed(2))
-```
+### Amortización del capital y los intereses
 
-Multiplicad la cuota por los meses antes de redondear para obtener el total. En solo intereses la cuota es capital por interés mensual.
+Cada cuota incluye una parte de capital y otra de intereses. Al terminar el plazo, se ha devuelto todo el capital.
 
-</details>
+1. **Calculamos el numerador.** 300.000 £ × 0,004375 = **1.312,50 £**.
+2. **Calculamos el denominador de la cuota fija.** Elevamos 1 + 0,004375 a −300, lo que equivale a dividir 1 entre (1,004375) elevado a 300. Obtenemos aproximadamente 0,26991795. Restamos ese valor de 1 y obtenemos **0,73008205**.
+3. **Calculamos la cuota mensual.** Dividimos el numerador entre el denominador. 1.312,50 £ ÷ 0,73008205 ≈ **1.797,7431455 £**. En pantalla se muestran **1.797,74 £ al mes**.
+4. **Calculamos el total del plazo.** Multiplicamos la cuota **antes de redondearla** por las 300 mensualidades. El resultado mostrado es **539.322,94 £ en total**.
+
+Si el interés anual es **0 %**, dividimos el capital entre las cuotas. Por ejemplo, **12.000 £ a un año** suponen 12.000 £ ÷ 12 = **1.000,00 £ al mes** y **12.000,00 £ en total**.
+
+### Solo intereses
+
+Cada cuota mensual cubre los intereses sobre el capital completo. Al terminar el plazo se devuelve el capital en un único pago.
+
+1. **Calculamos la cuota mensual.** 300.000 £ × 0,004375 = **1.312,50 £ al mes**.
+2. **Calculamos los intereses de todo el plazo.** 1.312,50 £ × 300 cuotas = **393.750,00 £ de intereses**.
+3. **Sumamos el capital que se paga al final.** 393.750,00 £ + 300.000,00 £ = **693.750,00 £ en total**.
 
 ## Colores del reto
 
