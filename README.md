@@ -18,7 +18,7 @@ En `script.js` ya tenéis `let selectedVoteRating = ""`. Mientras esté vacía, 
 2. Escuchad su `click`. Dentro del evento, guardad el valor de `data-rating` en la variable de estado. Si el elemento se llama `boton`, podéis leerlo con `boton.dataset.rating`. El valor que recibís es texto.
 3. Mostrad la variable con `console.log` y comprobad que al pulsar el botón se guarda `"1"`. Cuando funcione, pasad a los demás botones.
 
-Para consultar cómo funciona `dataset`, tenéis la [guía de atributos `data-*` de MDN en español](https://developer.mozilla.org/es/docs/Web/HTML/How_to/Use_data_attributes#acceso_javascript) y la [referencia de `HTMLElement.dataset` de MDN en inglés](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset).
+Para consultar cómo funciona `dataset`, tenéis la [guía de atributos `data-*` de MDN en español](https://developer.mozilla.org/es/docs/Web/HTML/How_to/Use_data_attributes) y la [referencia de `HTMLElement.dataset` de MDN en inglés](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset).
 ## Pistas para continuar
 
 Probad cada fragmento por separado. Los ejemplos muestran una técnica cada vez y podéis integrarlos en vuestro código paso a paso.
