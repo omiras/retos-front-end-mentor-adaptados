@@ -2,7 +2,7 @@
 
 Práctica en parejas de JavaScript y DOM para la UF1842 del IFCD0210. El HTML y el CSS están preparados. Abrid `index.html` con Live Server y completad `script.js`.
 
-[Abrir la app interactiva en GitHub Pages](https://omiras.github.io/interactive-pricing-component-main/)
+[Abrir la app interactiva en GitHub Pages](https://omiras.github.io/retos-front-end-mentor-adaptados/interactive-pricing-component-main/)
 
 ![Vista previa del reto](./design/desktop-preview.jpg)
 

@@ -2,7 +2,7 @@
 
 Práctica en parejas de JavaScript y DOM para la **UF1842 del IFCD0210**. El HTML y el CSS están preparados. Abrid `index.html` con Live Server y completad `script.js`.
 
-[Abrir la demo en GitHub Pages](https://omiras.github.io/mortgage-repayment-calculator-main/) · Publicación pendiente de confirmar.
+[Abrir la demo en GitHub Pages](https://omiras.github.io/retos-front-end-mentor-adaptados/mortgage-repayment-calculator-main/)
 
 ![Vista previa del reto](./preview.jpg)
 
