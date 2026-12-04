@@ -8,7 +8,7 @@ Práctica en parejas de JavaScript y DOM para la **UF1842 del IFCD0210**. El HTM
 
 ## Qué tiene que funcionar
 
-Mostrad los dígitos en pantalla y permitid sumar, restar, multiplicar y dividir. Añadid los decimales, DEL y RESET. Al encadenar varias operaciones, calculad de izquierda a derecha.
+Mostrad los dígitos en pantalla y permitid sumar, restar, multiplicar y dividir. Mostrad el operador y los números de la operación en curso. Añadid los decimales, DEL y RESET. DEL borra el último carácter del número visible. Si acabáis de elegir un operador y aún no habéis escrito el segundo número, DEL cancela el operador. Al encadenar varias operaciones, calculad de izquierda a derecha.
 
 La selección de los tres temas ya está preparada en CSS. La calculadora usa botones y no envía un formulario. La división por cero muestra Error como resultado de la operación.
 
@@ -97,7 +97,7 @@ Guardad el primer número y el operador al pulsar una operación. La próxima ci
 
 ## Pruebas rápidas
 
-12 + 3 = 15. 7 − 10 = −3. 2 + 3 × 4 = 20 de izquierda a derecha. 5 ÷ 0 muestra Error y una nueva cifra permite empezar otra operación. Probad también 1.2 + 0.3, DEL, RESET y los tres temas.
+12 + 3 = 15. 7 − 10 = −3. 2 + 3 × 4 = 20 de izquierda a derecha. 5 ÷ 0 muestra Error y una nueva cifra permite empezar otra operación. Probad también 1.2 + 0.3, RESET y los tres temas. Al pulsar 1, 2 y ×, la pantalla muestra `12 ×`. Al añadir 3 muestra `12 × 3`. Si pulsáis DEL después de obtener `36`, queda `3`. Si pulsáis DEL cuando se ve `12 ×`, queda `12`.
 
 Si necesitáis ayuda de una IA, copiad el texto de [PROMP-PARA-IA.md](./PROMP-PARA-IA.md) antes de compartir vuestra duda y vuestro código.
 
