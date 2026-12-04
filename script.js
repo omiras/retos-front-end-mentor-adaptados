@@ -6,11 +6,11 @@ let ratingCard = document.querySelector("#rating-card")
 let thanksCard = document.querySelector("#thanks-card")
 let thanksTitle = document.querySelector("#thanks-title")
 let ratingResult = document.querySelector("#rating-result")
-let ratingError = document.querySelector("#rating-error")
+let submitButton = ratingForm.querySelector(".submit")
 
 function selectRating(event) {
   selectedVoteRating = event.currentTarget.dataset.rating
-  ratingError.textContent = ""
+  submitButton.disabled = false
 
   for (let i = 0; i < ratingButtons.length; i++) {
     let button = ratingButtons[i]
@@ -23,7 +23,6 @@ function submitRating(event) {
   event.preventDefault()
 
   if (selectedVoteRating === "") {
-    ratingError.textContent = "Please select a rating before submitting."
     return
   }
 
