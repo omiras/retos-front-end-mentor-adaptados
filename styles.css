@@ -1,0 +1,72 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.25rem; font: 1rem/1.5 Arial, sans-serif; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.45rem; line-height: 1.2; }
+img { max-width: 100%; vertical-align: middle; }
+form { display: grid; gap: .75rem; }
+fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+label { font-weight: 700; font-size: .85rem; }
+input:not([type="radio"]) { display: block; min-width: 0; padding: .65rem .7rem; border: 1px solid #aeb8bf; border-radius: .4rem; color: inherit; background: white; font: inherit; }
+label input:not([type="radio"]) { margin-top: .3rem; width: 100%; }
+button { border: 0; border-radius: .4rem; padding: .6rem .9rem; font: inherit; font-weight: 700; cursor: pointer; }
+:focus-visible { outline: 2px solid #476cc5; outline-offset: 3px; }
+
+body {
+  --bg: hsl(222, 26%, 31%);
+  --panel: hsl(223, 31%, 20%);
+  --screen: hsl(224, 36%, 15%);
+  --key: hsl(0, 0%, 90%);
+  --key-shadow: hsl(28, 16%, 65%);
+  --text: hsl(221, 14%, 31%);
+  --surface-text: white;
+  --utility: hsl(225, 21%, 49%);
+  --utility-shadow: hsl(224, 28%, 35%);
+  --accent: hsl(6, 63%, 50%);
+  --accent-shadow: hsl(6, 70%, 34%);
+  --accent-text: white;
+  background: var(--bg);
+  color: var(--surface-text);
+  font-family: "League Spartan", Arial, sans-serif;
+  font-weight: 700;
+}
+body:has(#theme-two:checked) {
+  --bg: hsl(0, 0%, 90%);
+  --panel: hsl(0, 5%, 81%);
+  --screen: hsl(0, 0%, 93%);
+  --key: hsl(0, 0%, 90%);
+  --key-shadow: hsl(35, 11%, 61%);
+  --text: hsl(60, 10%, 19%);
+  --surface-text: var(--text);
+  --utility: hsl(185, 42%, 37%);
+  --utility-shadow: hsl(185, 58%, 25%);
+  --accent: hsl(25, 98%, 40%);
+  --accent-shadow: hsl(25, 99%, 27%);
+}
+body:has(#theme-three:checked) {
+  --bg: hsl(268, 75%, 9%);
+  --panel: hsl(268, 71%, 12%);
+  --screen: var(--panel);
+  --key: hsl(268, 47%, 21%);
+  --key-shadow: hsl(290, 70%, 36%);
+  --text: hsl(52, 100%, 62%);
+  --surface-text: var(--text);
+  --utility: hsl(281, 89%, 26%);
+  --utility-shadow: hsl(285, 91%, 52%);
+  --accent: hsl(176, 100%, 44%);
+  --accent-shadow: hsl(177, 92%, 70%);
+  --accent-text: hsl(198, 20%, 13%);
+}
+.calculator { width: min(100%, 34rem); }
+.top { display: flex; justify-content: space-between; align-items: end; margin-bottom: 1.1rem; }
+.themes { display: flex; gap: .45rem; color: var(--surface-text); }
+.themes legend { font-size: .75rem; }
+.themes label { display: grid; justify-items: center; gap: .2rem; }
+.themes input { margin: 0; accent-color: var(--accent); }
+.screen { display: block; min-height: 4.5rem; padding: 1rem; text-align: right; overflow-wrap: anywhere; font-size: clamp(2rem, 7vw, 3.2rem); background: var(--screen); border-radius: .55rem; }
+.keypad { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; padding: clamp(.85rem, 4vw, 1.6rem); background: var(--panel); border-radius: .55rem; }
+.keypad button { background: var(--key); color: var(--text); box-shadow: 0 .23rem var(--key-shadow); font-size: clamp(1.05rem, 4vw, 1.85rem); padding: .65rem .15rem; }
+.keypad button:hover { filter: brightness(1.2); }
+.keypad .utility { background: var(--utility); box-shadow: 0 .23rem var(--utility-shadow); color: white; font-size: .95rem; }
+.keypad .equals { background: var(--accent); box-shadow: 0 .23rem var(--accent-shadow); color: var(--accent-text); }
+.wide { grid-column: span 2; }
