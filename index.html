@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tip calculator | Frontend Mentor</title>
+  <link rel="icon" href="./images/favicon-32x32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <main class="tip">
+    <h1><img src="./images/logo.svg" alt="Splitter" width="87" height="54"></h1>
+    <form id="tip-form" class="sheet">
+      <div class="fields">
+        <label for="bill">Bill</label>
+        <input id="bill" type="number" min="0" max="1000000000" step="0.01" required placeholder="0.00">
+        <fieldset>
+          <legend>Select tip %</legend>
+          <div class="choices"><label class="choice"><input type="radio" name="tip" value="5"> <span>5%</span></label>
+            <label class="choice"><input type="radio" name="tip" value="10"> <span>10%</span></label>
+            <label class="choice"><input type="radio" name="tip" value="15" checked> <span>15%</span></label>
+            <label class="choice"><input type="radio" name="tip" value="25"> <span>25%</span></label>
+            <label class="choice"><input type="radio" name="tip" value="50"> <span>50%</span></label>
+            <label class="choice"><input type="radio" name="tip" value="custom"> <span>Custom</span></label></div>
+        </fieldset>
+        <label for="custom">Custom tip %</label>
+        <input id="custom" type="number" min="0" max="100" step="0.01" disabled required>
+        <label for="people">Number of people</label>
+        <input id="people" type="number" min="1" max="1000000" step="1" required placeholder="1">
+      </div>
+      <section class="results" aria-label="Results">
+        <div class="line"><p>Tip amount <small>/ person</small></p><output id="per-tip">$0.00</output></div>
+        <div class="line"><p>Total <small>/ person</small></p><output id="per-total">$0.00</output></div>
+        <div class="actions"><button class="action" type="submit">Calculate</button><button class="action" type="reset">Reset</button></div>
+      </section>
+    </form>
+  </main>
+</body>
+</html>

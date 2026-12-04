@@ -1,0 +1,1 @@
+// Primer paso: escucha change en las opciones de propina y comprueba cuál se ha marcado.
