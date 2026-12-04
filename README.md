@@ -2,6 +2,8 @@
 
 Práctica en parejas de JavaScript y DOM para la UF1842. El HTML y el CSS están preparados. Abrid `index.html` con Live Server y completad `script.js`.
 
+[Abrir la app interactiva en GitHub Pages](https://omiras.github.io/interactive-rating-component-main/)
+
 ![Vista previa del reto](./preview.jpg)
 
 ## Qué tiene que funcionar
@@ -19,26 +21,42 @@ En `script.js` ya tenéis `let selectedVoteRating = ""`. Mientras esté vacía, 
 3. Mostrad la variable con `console.log` y comprobad que al pulsar el botón se guarda `"1"`. Cuando funcione, pasad a los demás botones.
 
 Para consultar cómo funciona `dataset`, tenéis la [guía de atributos `data-*` de MDN en español](https://developer.mozilla.org/es/docs/Web/HTML/How_to/Use_data_attributes) y la [referencia de `HTMLElement.dataset` de MDN en inglés](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset).
+
 ## Pistas para continuar
 
 Probad cada fragmento por separado. Los ejemplos muestran una técnica cada vez y podéis integrarlos en vuestro código paso a paso.
 
 <details>
-<summary>¿Cómo selecciono los cinco botones?</summary>
+<summary>¿Cómo selecciono un solo botón?</summary>
 
-`querySelectorAll("[data-rating]")` devuelve todos los elementos que tienen ese atributo. Este ejemplo usa un `for` clásico para escuchar cada botón y mostrar qué puntuación se ha pulsado.
+`querySelector` devuelve el primer elemento que coincide con el selector. Con `[data-rating="1"]` buscamos el botón cuya puntuación es **1**. Abrid la consola y pulsad ese botón para probar el ejemplo.
+
+```js
+let botonUno = document.querySelector('[data-rating="1"]')
+
+botonUno.addEventListener("click", function () {
+  console.log(botonUno.dataset.rating)
+})
+```
+
+</details>
+
+<details>
+<summary>¿Cómo selecciono los cinco botones y uso forEach?</summary>
+
+`querySelectorAll("[data-rating]")` devuelve todos los elementos que tienen ese atributo. Con `forEach`, la función se ejecuta una vez por cada botón. Su parámetro `boton` recibe un botón distinto en cada vuelta. Así podéis asociar el mismo comportamiento a los cinco.
 
 ```js
 let botones = document.querySelectorAll("[data-rating]")
 
-for (let i = 0; i < botones.length; i++) {
-  botones[i].addEventListener("click", function (event) {
-    console.log(event.currentTarget.dataset.rating)
+botones.forEach(function (boton) {
+  boton.addEventListener("click", function () {
+    console.log(boton.dataset.rating)
   })
-}
+})
 ```
 
-`event.currentTarget` es el botón al que habéis asociado el evento. Probad a sustituir el `console.log` por una actualización de vuestra variable de estado.
+Cuando lo probéis, sustituid el listener individual del primer ejemplo por este bloque. Después, guardad la puntuación en vuestra variable de estado en el lugar del `console.log`.
 
 </details>
 
@@ -111,7 +129,7 @@ contenedor.addEventListener("click", function (event) {
 })
 ```
 
-Probad a pulsar un botón y luego el hueco entre botones. `closest` también encuentra el botón si el clic empezó en un elemento dentro de él. Si adoptáis este enfoque, usad el listener del contenedor en lugar del bucle de listeners.
+Probad a pulsar un botón y luego el hueco entre botones. `closest` también encuentra el botón si el clic empezó en un elemento dentro de él. Si adoptáis este enfoque, usad el listener del contenedor en lugar de asignar un listener a cada botón con `forEach`.
 
 </details>
 
@@ -124,6 +142,7 @@ Probad a pulsar un botón y luego el hueco entre botones. `closest` también enc
 | Gris 500 | `hsl(217, 12%, 63%)` | Referencia para texto secundario. El CSS preparado usa un gris algo más claro. |
 | Gris 900 | `hsl(213, 19%, 18%)` | Base del degradado de la tarjeta. |
 | Gris 950 | `hsl(216, 12%, 8%)` | Fondo de la página y texto sobre el botón seleccionado. |
+
 ## Pruebas rápidas
 
 | Acción | Qué debe pasar |
@@ -132,10 +151,6 @@ Probad a pulsar un botón y luego el hueco entre botones. `closest` también enc
 | Elegir **2** y luego **5** | **Submit** se habilita al elegir **2** y solo el **5** queda marcado al final. |
 | Pulsar **Submit** | Aparece la tarjeta de agradecimiento con «You selected 5 out of 5». |
 | Recargar y repetir con **Tab**, **Espacio** o **Enter** | Se puede completar el flujo con el teclado. |
-
-## Puesta en común
-
-Tenéis cinco minutos. Enseñad el resultado y un fragmento clave del JS, explicad qué os costó más y mostrad una técnica que hayáis aprendido o entendido mejor.
 
 Si necesitáis ayuda de una IA, copiad el contenido de [PROMP-PARA-IA.md](./PROMP-PARA-IA.md) antes de compartir vuestra duda y vuestro código.
 
