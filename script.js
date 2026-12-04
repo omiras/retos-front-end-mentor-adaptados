@@ -14,8 +14,13 @@ function selectRating(event) {
 
   for (let i = 0; i < ratingButtons.length; i++) {
     let button = ratingButtons[i]
-    let isSelected = button.dataset.rating === selectedVoteRating
-    button.setAttribute("aria-pressed", isSelected)
+    if (button.dataset.rating === selectedVoteRating) {
+      button.style.backgroundColor = "hsl(0, 100%, 100%)"
+      button.style.color = "hsl(216, 12%, 8%)"
+    } else {
+      button.style.backgroundColor = ""
+      button.style.color = ""
+    }
   }
 }
 
