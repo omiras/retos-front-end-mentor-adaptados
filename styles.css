@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.25rem; font: 1rem/1.5 Arial, sans-serif; }
+[hidden] { display: none !important; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.45rem; line-height: 1.2; }
+img { max-width: 100%; vertical-align: middle; }
+form { display: grid; gap: .75rem; }
+fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+label { font-weight: 700; font-size: .85rem; }
+input:not([type="radio"]) { display: block; min-width: 0; padding: .65rem .7rem; border: 1px solid #aeb8bf; border-radius: .4rem; color: inherit; background: white; font: inherit; }
+label input:not([type="radio"]) { margin-top: .3rem; width: 100%; }
+button { border: 0; border-radius: .4rem; padding: .6rem .9rem; font: inherit; font-weight: 700; cursor: pointer; }
+:focus-visible { outline: 2px solid #476cc5; outline-offset: 3px; }
+
+body { color: hsl(278, 68%, 11%); background: white url("./images/bg-main-mobile.png") center top / 100% 14rem no-repeat; }
+.layout { display: grid; gap: 2rem; width: min(100%, 64rem); }
+.cards { position: relative; width: min(100%, 27rem); min-width: 0; margin: 0 auto; padding-top: 4.9rem; }
+.front, .back { aspect-ratio: 447 / 245; width: 82%; color: white; background-size: cover; border-radius: .6rem; }
+.front { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 5%; background-image: url("./images/bg-card-front.png"); }
+.back { position: absolute; top: 0; right: 0; background-image: url("./images/bg-card-back.png"); }
+.back span { position: absolute; right: 13%; top: 44%; }
+#preview-number { margin-top: auto; margin-bottom: .35rem; font-size: clamp(.85rem, 3.6vw, 1.4rem); letter-spacing: .08em; overflow-wrap: anywhere; }
+.card-bottom { display: flex; justify-content: space-between; gap: .5rem; font-size: .75rem; text-transform: uppercase; overflow-wrap: anywhere; }
+.details { width: min(100%, 25rem); margin: auto; }
+form > label { text-transform: uppercase; letter-spacing: .1em; }
+.details input { width: 100%; }
+.short-fields { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: .6rem; }
+.details .action { width: 100%; margin-top: 1rem; color: white; background: hsl(278, 68%, 11%); }
+.details .action:hover { background: hsl(278, 94%, 30%); }
+.confirmation { text-align: center; }
+.confirmation h2 { margin: 1rem 0 .4rem; }
+@media (min-width: 50rem) {
+  body { background-image: url("./images/bg-main-desktop.png"); background-position: left top; background-size: 34% 100%; }
+  .layout { grid-template-columns: 1.15fr 1fr; gap: 3rem; }
+  .cards { padding-top: 0; }
+  .back { position: relative; margin: 1.5rem 0 0 auto; }
+}
