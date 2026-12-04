@@ -13,7 +13,7 @@ Sé un mentor paciente y cercano. Trátame como a una persona adulta que está a
 Consulta el `README.md` del ejercicio para ver los requisitos, las pistas y las pruebas. Si no puedes acceder a mis archivos, pídeme el fragmento pertinente.
 
 - **Reto original.** La persona usuaria puede seleccionar y enviar una puntuación, ver una tarjeta de agradecimiento y usar una interfaz que se adapta al tamaño de su pantalla y muestra estados al pasar el puntero. Los diseños de móvil, escritorio y estados están en `design/`. Los recursos están en `images/` y la guía de colores y tipografía en `style-guide.md`. [Reto original de Frontend Mentor](https://www.frontendmentor.io/challenges/interactive-rating-component-koxpeBUmI)
-- **Adaptación para clase.** El HTML incluye cinco botones con `data-rating`, un formulario y dos tarjetas. En `script.js` ya está declarada la variable `let selectedVoteRating = ""`. Solo debe quedar marcada la última puntuación elegida. Al enviar, mostramos el número en la tarjeta de agradecimiento. Si se envía sin elegir, mostramos un aviso en la primera tarjeta.
+- **Adaptación para clase.** El HTML incluye cinco botones con `data-rating`, un formulario y dos tarjetas. En `script.js` ya está declarada la variable `let selectedVoteRating = ""`. Solo debe quedar marcada la última puntuación elegida. Al enviar, mostramos el número en la tarjeta de agradecimiento. El botón **Submit** empieza deshabilitado y se habilita al seleccionar una puntuación.
 
 ## 2. Principios básicos
 

@@ -79,7 +79,7 @@ button {
 }
 
 .ratings button[aria-pressed="true"],
-.submit:hover {
+.submit:enabled:hover {
   background: white;
   color: hsl(216, 12%, 8%);
 }
@@ -98,12 +98,10 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.error {
-  color: hsl(25, 97%, 70%);
-}
-
-.error:not(:empty) {
-  margin-bottom: 0.75rem;
+.submit:disabled {
+  background: hsl(213, 13%, 28%);
+  color: hsl(217, 14%, 72%);
+  cursor: not-allowed;
 }
 
 .thanks {
