@@ -45,21 +45,16 @@ for (let i = 0; i < botones.length; i++) {
 <details>
 <summary>¿Cómo marco el botón elegido?</summary>
 
-Podéis cambiar el estilo en línea del elemento con `elemento.style`. Este ejemplo marca el **2** y, un segundo después, borra los estilos en línea para que vuelvan a aplicarse los del CSS.
+Podéis cambiar el estilo en línea del elemento con `elemento.style`. Este ejemplo marca el botón del **2**.
 
 ```js
 let botonDos = document.querySelector('[data-rating="2"]')
 
 botonDos.style.backgroundColor = "hsl(0, 100%, 100%)"
 botonDos.style.color = "hsl(216, 12%, 8%)"
-
-setTimeout(function () {
-  botonDos.style.backgroundColor = ""
-  botonDos.style.color = ""
-}, 1000)
 ```
 
-El temporizador solo sirve para ver ambos estados en este ejemplo. En el ejercicio, los estilos del botón elegido duran hasta que se pulsa otro. Si vais del **2** al **5**, pensad a qué botón hay que quitarle los estilos y a cuál ponérselos.
+Para devolver un botón a su aspecto original, asignad `""` a las propiedades que cambiasteis. Así vuelven a aplicarse los estilos del CSS. Si vais del **2** al **5**, pensad a qué botón hay que quitarle los estilos y a cuál ponérselos.
 
 </details>
 
